@@ -12,7 +12,8 @@ from .kie import Kie
 from .luma import Luma
 from .pixverse import Pixverse
 from .runware import Runware
-from .vidilab import Vidilab
+from .seeapi import SeeAPI
+from .vidlab import Vidlab
 
 PROVIDERS = {
     "fal": Fal,
@@ -21,8 +22,9 @@ PROVIDERS = {
     "pixverse": Pixverse,
     "byteplus": BytePlus,
     "luma": Luma,
-    "vidilab": Vidilab,
+    "vidlab": Vidlab,
     "runware": Runware,
+    "seeapi": SeeAPI,
 }
 
 

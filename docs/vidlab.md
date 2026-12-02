@@ -1,10 +1,10 @@
 # VidLab
 
-The `vidilab` provider uses the [VidLab generations API](https://docs.vidlab.ai/quickstart) at `https://vidlab.ai/v1`.
+The `vidlab` provider uses the [VidLab generations API](https://docs.vidlab.ai/quickstart) at `https://vidlab.ai/v1`.
 
 ## Credentials
 
-Set `VIDILAB_API_KEY` or pass `api_key` when constructing a client. Requests use Bearer authentication. Keep the key in an environment variable or secret store, never in source code.
+Set `VIDLAB_API_KEY` or pass `api_key` when constructing a client. Requests use Bearer authentication. Keep the key in an environment variable or secret store, never in source code.
 
 ## Supported models and workflows
 
@@ -25,7 +25,7 @@ Model-specific input options are passed through as keyword arguments. For exampl
 ```python
 from cli import Client
 
-with Client("vidilab") as client:
+with Client("vidlab") as client:
     response = client.submit(
         model="nano-banana-2",
         workflow="t2i",

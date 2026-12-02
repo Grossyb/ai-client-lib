@@ -69,7 +69,7 @@ from cli.core import (
 from cli.fal import Fal
 from cli.kie import Kie
 from cli.pixverse import Pixverse
-from cli.vidilab import Vidilab
+from cli.vidlab import Vidlab
 
 from .logger import log
 
@@ -81,7 +81,7 @@ log.setLevel(os.environ.get("LOG_LEVEL", "INFO"))
 
 # Adding a provider is an entry here plus its `{PROVIDER}_KEYS` secret in
 # deploy/deploy_gateway.sh — the adapters already share one interface.
-PROVIDERS: dict[str, type] = {"fal": Fal, "kie": Kie, "pixverse": Pixverse, "vidilab": Vidilab}
+PROVIDERS: dict[str, type] = {"fal": Fal, "kie": Kie, "pixverse": Pixverse, "vidlab": Vidlab}
 # fal addresses status/cancel by app as well as request id; the other adapters
 # take the request id alone.
 _MODEL_SCOPED_FOLLOW_UPS = {"fal"}

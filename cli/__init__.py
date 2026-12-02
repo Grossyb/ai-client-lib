@@ -9,7 +9,8 @@ from .kie import Kie
 from .luma import Luma
 from .pixverse import Pixverse
 from .runware import Runware
-from .vidilab import Vidilab
+from .seeapi import SeeAPI
+from .vidlab import Vidlab
 
 __all__ = [
     "BytePlus",
@@ -24,5 +25,6 @@ __all__ = [
     "ProviderError",
     "Response",
     "Runware",
-    "Vidilab",
+    "SeeAPI",
+    "Vidlab",
 ]

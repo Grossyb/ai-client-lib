@@ -1,8 +1,9 @@
 # Test Unified Client
 
-VidLab's documented model/workflow smoke tests and saved outputs are tracked in [vidilab.md](vidilab.md).
+VidLab's documented model/workflow smoke tests and saved outputs are tracked in [vidlab.md](vidlab.md).
 Higgsfield's documented model/workflow smoke tests and saved outputs are tracked in [higgsfield.md](higgsfield.md).
 Runware's documented model/workflow smoke tests are tracked in [runware.md](runware.md).
+SeeAPI's documented model/workflow smoke tests are tracked in [seeapi.md](seeapi.md).
 
 ## Runware MAGI-2 reference-to-video
 

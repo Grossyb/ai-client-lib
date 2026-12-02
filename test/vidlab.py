@@ -35,7 +35,7 @@ PROMPTS = {
 
 def _output_path(output_dir: Path, model: str, workflow: str) -> Path:
     extension = ".png" if workflow in {"t2i", "i2i"} else ".mp4"
-    return output_dir / f"vidilab-{model.replace('.', '-')}-{workflow}{extension}"
+    return output_dir / f"vidlab-{model.replace('.', '-')}-{workflow}{extension}"
 
 
 def _run(
@@ -99,8 +99,8 @@ def main() -> None:
     parser.add_argument("--kwargs", default="{}", type=parse_kwargs, help="Model input options as a JSON object")
     args = parser.parse_args()
 
-    if not os.environ.get("VIDILAB_API_KEY"):
-        parser.error("VIDILAB_API_KEY environment variable not set")
+    if not os.environ.get("VIDLAB_API_KEY"):
+        parser.error("VIDLAB_API_KEY environment variable not set")
     if args.all:
         single_run_options = (args.model, args.workflow, args.prompt, args.image, args.webhook, args.output)
         if any(single_run_options):
@@ -110,7 +110,7 @@ def main() -> None:
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    client = Client(provider="vidilab")
+    client = Client(provider="vidlab")
     log.info("Client: %s", client)
     try:
         if args.all:

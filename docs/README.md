@@ -13,6 +13,7 @@
 - [byteplus](byteplus.md)
 - [pixverse](pixverse.md)
 - [luma](luma.md)
-- [vidilab](vidilab.md)
+- [vidlab](vidlab.md)
 - [higgsfield](higgsfield.md)
 - [runware](runware.md)
+- [seeapi](seeapi.md)

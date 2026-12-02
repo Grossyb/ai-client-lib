@@ -26,7 +26,7 @@ from .core import (
 )
 
 
-class Vidilab(ProviderHttpClient):
+class Vidlab(ProviderHttpClient):
     """Client for VidLab's unified generations API."""
 
     base_url = "https://vidlab.ai/v1"
@@ -36,10 +36,10 @@ class Vidilab(ProviderHttpClient):
         api_key: str | list[str] | None = None,
         config: ClientConfig | None = None,
     ):
-        key = api_key if api_key is not None else os.environ.get("VIDILAB_API_KEY")
+        key = api_key if api_key is not None else os.environ.get("VIDLAB_API_KEY")
         if key is None:
-            raise ValueError("api_key or VIDILAB_API_KEY is required")
-        super().__init__("vidilab", key, config)
+            raise ValueError("api_key or VIDLAB_API_KEY is required")
+        super().__init__("vidlab", key, config)
 
     def submit(
         self,

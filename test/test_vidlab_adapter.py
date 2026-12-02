@@ -1,4 +1,4 @@
-"""Unit tests for cli/vidilab.py without network access."""
+"""Unit tests for cli/vidlab.py without network access."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 import pytest
 
 from cli.core import CapabilityError, ClientConfig, HttpProviderError
-from cli.vidilab import Vidilab
+from cli.vidlab import Vidlab
 
 # Test fixtures intentionally mirror the existing adapter tests.
 # pylint: disable=duplicate-code,redefined-outer-name
@@ -50,7 +50,7 @@ def make(monkeypatch):
     monkeypatch.setattr("time.sleep", lambda _: None)
 
     def _make(*, max_attempts=1):
-        adapter = Vidilab(api_key="vidilab-test-key", config=ClientConfig(max_attempts=max_attempts, poll_interval=0))
+        adapter = Vidlab(api_key="vidlab-test-key", config=ClientConfig(max_attempts=max_attempts, poll_interval=0))
         pool = FakePool()
         monkeypatch.setattr(adapter.resources, "pool", pool)
         return adapter, pool
@@ -80,7 +80,7 @@ def test_sync_text_to_image_polls_and_normalizes_output(make):
     assert response.status == "completed"
     assert response.media_url == "https://media.example/result.png"
     assert pool.calls[0]["url"] == "https://vidlab.ai/v1/generations"
-    assert pool.calls[0]["headers"]["Authorization"] == "Bearer vidilab-test-key"
+    assert pool.calls[0]["headers"]["Authorization"] == "Bearer vidlab-test-key"
     assert pool.calls[0]["headers"]["Idempotency-Key"]
     assert _body(pool.calls[0]) == {
         "model": "nano-banana-2",
@@ -109,7 +109,7 @@ def test_async_submission_sends_webhook_and_returns_queued(make):
 
     response = adapter.submit_async(
         "wan-3.0",
-        webhook="https://example.test/vidilab-callback",
+        webhook="https://example.test/vidlab-callback",
         prompt="A boat crossing a calm lake",
         workflow="t2v",
         duration=5,
@@ -120,7 +120,7 @@ def test_async_submission_sends_webhook_and_returns_queued(make):
     assert _body(pool.calls[0]) == {
         "model": "wan-3.0",
         "input": {"prompt": "A boat crossing a calm lake", "duration": 5},
-        "webhook_url": "https://example.test/vidilab-callback",
+        "webhook_url": "https://example.test/vidlab-callback",
     }
 
 
