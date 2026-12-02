@@ -1,8 +1,8 @@
 # base
-fastapi
-requests
-uvicorn
-urllib3
-httpx2
-PySocks
-pillow
+fastapi==0.165.0
+requests==2.34.2
+uvicorn==0.55.0
+urllib3==2.8.0
+httpx2==2.17.0
+PySocks==1.7.1
+pillow==13.0.0

@@ -27,9 +27,7 @@ Each folder has its own `README.md`; read the relevant folder's README before ma
 ## Validation
 
 - Always activate the virtual environment in `venv` before running any python code or validation commands.
-- Run `ruff check srv cli test` for linting.
-- Run `pylint srv cli test` for additional static analysis.
-- Run `python -m compileall -q cli srv test` to verify syntax across all packages.
+- Run `./lint.sh` script which performs static analysis and linting.
 
 ## Tests
 

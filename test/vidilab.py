@@ -71,7 +71,7 @@ def _run(
 
 
 def _all_cases() -> list[tuple[str, str, str | None, dict[str, Any]]]:
-    cases = []
+    cases: list[tuple[str, str, str | None, dict[str, Any]]] = []
     for model, options in IMAGE_MODELS.items():
         cases.append((model, "t2i", None, {**options, "aspect_ratio": "1:1"}))
         cases.append((model, "i2i", "samples/natgeo.jpg", {**options, "aspect_ratio": "1:1"}))
