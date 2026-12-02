@@ -104,6 +104,31 @@ def test_local_image_is_uploaded_before_image_to_image(make, tmp_path):
     assert _body(generation)["input"]["images"] == ["https://upload.example/image.jpg"]
 
 
+def test_reference_images_are_uploaded_and_forwarded(make, tmp_path):
+    adapter, pool = make()
+    first_image = tmp_path / "first.jpg"
+    second_image = tmp_path / "second.png"
+    first_image.write_bytes(b"first-image")
+    second_image.write_bytes(b"second-image")
+
+    response = adapter.submit(
+        "wan-3.0",
+        "Animate these reference images",
+        workflow="i2v",
+        image=[first_image, "https://example.test/second.png"],
+        duration=5,
+    )
+
+    assert response.status == "completed"
+    upload, generation, _status = pool.calls
+    assert upload["url"] == "https://vidlab.ai/v1/uploads"
+    assert upload["headers"]["X-File-Name"] == "first.jpg"
+    assert _body(generation)["input"]["images"] == [
+        "https://upload.example/image.jpg",
+        "https://example.test/second.png",
+    ]
+
+
 def test_async_submission_sends_webhook_and_returns_queued(make):
     adapter, pool = make()
 

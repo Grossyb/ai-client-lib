@@ -248,6 +248,17 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Check provider credits
+
+Run the standalone balance checker with:
+
+```bash
+source venv/bin/activate
+python -m cli.credits
+```
+
+It checks every supported provider with a configured API key. Provider balances and USD equivalents that cannot be retrieved or verified are shown as `N/A`; providers without a documented balance endpoint are reported on stderr. Known conversions use the provider's documented rate, including KIE's approximate rate of `$0.005` per credit.
+
 ## Validation
 
 ```bash

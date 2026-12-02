@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import mimetypes
 import os
+import re
 import time
 from typing import Any
 from urllib.parse import urlencode
@@ -45,7 +46,7 @@ class Kie(ProviderHttpClient):
         self,
         model: str,
         prompt: str,
-        image: str | os.PathLike[str] | None = None,
+        image: str | os.PathLike[str] | list[str | os.PathLike[str]] | None = None,
         video: str | os.PathLike[str] | None = None,
         workflow: str | None = None,
         **kwargs: Any,
@@ -79,7 +80,7 @@ class Kie(ProviderHttpClient):
         model: str,
         webhook: str,
         prompt: str,
-        image: str | os.PathLike[str] | None = None,
+        image: str | os.PathLike[str] | list[str | os.PathLike[str]] | None = None,
         video: str | os.PathLike[str] | None = None,
         workflow: str | None = None,
         **kwargs: Any,
@@ -196,13 +197,19 @@ class Kie(ProviderHttpClient):
 
     def _prepare_media(
         self,
-        image: str | os.PathLike[str] | None,
+        image: str | os.PathLike[str] | list[str | os.PathLike[str]] | None,
         video: str | os.PathLike[str] | None,
         correlation_id: str,
         api_key: str,
-    ) -> tuple[str | None, str | None]:
+    ) -> tuple[str | list[str] | None, str | None]:
+        if isinstance(image, list):
+            prepared_image: str | list[str] | None = [
+                self._prepare_one_media(reference, correlation_id, api_key) for reference in image
+            ]
+        else:
+            prepared_image = self._prepare_one_media(image, correlation_id, api_key)
         return (
-            self._prepare_one_media(image, correlation_id, api_key),
+            prepared_image,
             self._prepare_one_media(video, correlation_id, api_key),
         )
 
@@ -265,26 +272,35 @@ class Kie(ProviderHttpClient):
         cls,
         model: str,
         prompt: str,
-        image: str | os.PathLike[str] | None,
+        image: str | os.PathLike[str] | list[str | os.PathLike[str]] | None,
         video: str | os.PathLike[str] | None,
         workflow: str | None,
         kwargs: dict[str, Any],
     ) -> dict[str, Any]:
-        workflow = validate_workflow_inputs(model, image, video, workflow)
+        references = image if isinstance(image, list) else [image] if image is not None else []
+        validation_image = references[0] if references else None
+        workflow = validate_workflow_inputs(model, validation_image, video, workflow)
         input_data = {"prompt": prompt, **kwargs}
         if "seedream" in model.lower():
             input_data.setdefault("quality", "basic")
             input_data.setdefault("aspect_ratio", "1:1")
         if workflow in {"image-to-image", "image-to-video", "edit"}:
-            image_url = str(image)
-            if not image_url.startswith(("http://", "https://", "oss://")):
+            image_urls = [str(reference) for reference in references]
+            if any(not url.startswith(("http://", "https://", "oss://")) for url in image_urls):
                 raise CapabilityError("KIE image workflows require a public image URL")
-            if "banana" in model.lower() or "z-image" in model.lower():
-                input_data["image_input"] = [image_url]
+            normalized_model = re.sub(r"[^a-z0-9]+", "", model.lower())
+            if "wan30" in normalized_model:
+                input_data["reference_image_urls"] = image_urls
+            elif "banana" in model.lower() or "z-image" in model.lower():
+                input_data["image_input"] = image_urls
             elif "minimax" in model.lower():
-                input_data["first_frame_url"] = image_url
+                if len(image_urls) > 2:
+                    raise ValueError("KIE MiniMax video models accept at most two reference images")
+                input_data["first_frame_url"] = image_urls[0]
+                if len(image_urls) == 2:
+                    input_data["last_frame_url"] = image_urls[1]
             else:
-                input_data["image_urls"] = [image_url]
+                input_data["image_urls"] = image_urls
         elif workflow == "video-to-video":
             video_url = str(video)
             if not video_url.startswith(("http://", "https://", "oss://")):

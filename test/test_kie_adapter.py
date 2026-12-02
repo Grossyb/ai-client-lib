@@ -39,3 +39,51 @@ def test_poll_passes_pinned_api_key_as_keyword(monkeypatch):
         "api_key": "pinned-key",
         "operation": "status",
     }
+
+
+def test_multiple_reference_images_are_uploaded_and_forwarded(monkeypatch):
+    client = Kie(api_key="test-key")
+    monkeypatch.setattr(
+        client,
+        "_upload_file",
+        lambda path, _correlation_id, _api_key: f"https://files.example/{path.rsplit('/', maxsplit=1)[-1]}",
+    )
+    try:
+        images, video = client._prepare_media(  # pylint: disable=protected-access
+            ["reference-one.jpg", "reference-two.png"],
+            None,
+            "correlation-123",
+            "pinned-key",
+        )
+        body = client._body(  # pylint: disable=protected-access
+            "pixverse-v6/image-to-video",
+            "Animate these references",
+            images,
+            video,
+            "i2v",
+            {"duration": 5},
+        )
+    finally:
+        client.close()
+
+    assert body["input"]["image_urls"] == [
+        "https://files.example/reference-one.jpg",
+        "https://files.example/reference-two.png",
+    ]
+
+
+def test_wan_3_video_uses_reference_image_urls():
+    body = Kie._body(  # pylint: disable=protected-access
+        "wan/3-0-video",
+        "Animate Image1 and Image2",
+        ["https://files.example/one.jpg", "https://files.example/two.jpg"],
+        None,
+        "i2v",
+        {"duration": 5},
+    )
+
+    assert body["input"]["reference_image_urls"] == [
+        "https://files.example/one.jpg",
+        "https://files.example/two.jpg",
+    ]
+    assert "image_urls" not in body["input"]

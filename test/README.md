@@ -7,6 +7,7 @@ This directory contains standalone smoke test scripts and session logs for each 
 - `test.client`: Unified `Client` CLI test runner
 - `test.fal`: Direct `Fal` provider CLI test runner
 - `test.kie`: Direct `Kie` provider CLI test runner
+- `test/test-kie-video.py`: Manual KIE video-generation CLI
 - `test.byteplus`: Direct `BytePlus` provider CLI test runner
 - `test.pixverse`: Direct `Pixverse` provider CLI test runner
 - `test.luma`: Direct `Luma` provider CLI test runner

@@ -2,6 +2,24 @@
 
 The standalone runner supports individual calls or the full documented model/workflow matrix. The full run sends ten generations (two image models with `t2i` and `i2i`, and three video models with `t2v` and `i2v`), uses `samples/char-natgeo.jpg` for image input, caps each request with `max_cost_usd`, and saves generated files under `tmp/`.
 
+## Manual video generation
+
+Use `test/test-vidlab-video.py` for an individual text-to-video or reference-image-to-video generation. Repeat `--image` for additional references; each value may be a local image path or a public URL. Generated videos are saved to `tmp/vidlab-<model>-<n>.mp4`, using the next available positive number so existing videos are not overwritten.
+
+```bash
+source venv/bin/activate
+export VIDLAB_API_KEY=...
+python test/test-vidlab-video.py \
+  --model wan-3.0 \
+  --prompt "A red kite circles above a rugged coastline at sunrise" \
+  --image samples/char-natgeo.jpg \
+  --duration 5 \
+  --resolution 720p \
+  --ar 16:9
+```
+
+`--image` is optional and repeatable. `--prompt` accepts prompt text or a path to a UTF-8 text file (existing files are read as the prompt). Duration defaults to 5 seconds, resolution to `720p`, and `--ar` (aspect ratio) to `16:9`. Resolution presets and aspect ratios are passed directly to VidLab.
+
 ```bash
 source venv/bin/activate
 export VIDLAB_API_KEY=...

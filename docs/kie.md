@@ -32,6 +32,7 @@ Verified model examples:
 
 - `seedream/5-pro-text-to-image`: demonstrates the text-to-image schema: a text `prompt` plus model-specific fields such as `aspect_ratio`, `quality`, and `output_format`. The adapter infers this workflow from the model name rather than matching this exact identifier.
 - `kling-3.0-omni/image-to-video`: demonstrates the image-to-video schema: a text `prompt` and exactly one image URL in `input.image_urls`; HTTP, HTTPS, and OSS URLs are accepted. The adapter infers this workflow from the model name rather than matching this exact identifier.
+- `wan/3-0-video`: reference-image video generation uses `input.reference_image_urls` (up to 10 references), not `image_urls`.
 - `nano-banana-2`: demonstrates an image-generation model whose name does not contain a workflow token; with no media input it defaults to text-to-image, and reference images use `input.image_input`.
 - `z-image`: demonstrates an image-generation model whose name does not contain a workflow token; with no media input it defaults to text-to-image.
 - `pixverse-v6/text-to-video`: confirms the generic text-to-video task shape and fields such as `aspect_ratio`, `quality`, `duration`, and audio/multi-clip switches.
@@ -39,6 +40,24 @@ Verified model examples:
 - `minimax-h3/text-to-video`: confirms text-to-video fields including required `aspect_ratio` and duration.
 - `minimax-h3/image-to-video`: confirms image-to-video using `first_frame_url` and/or `last_frame_url`, rather than `image_urls`.
 - Both examples accept an optional `callBackUrl` and can be polled through the unified task-details endpoint.
+
+## Manual video generation
+
+Use `test/test-kie-video.py` to generate an individual video. Repeat `--image` to provide multiple reference images where supported by the selected model; local image paths are uploaded automatically. `--prompt` accepts either literal text or a path to a UTF-8 text file. The output is saved as `tmp/kie-<model>-<n>.mp4` with an incrementing number to avoid overwriting existing videos.
+
+```bash
+source venv/bin/activate
+export KIE_API_KEY=...
+python test/test-kie-video.py \
+  --model wan/3-0-video \
+  --prompt samples/prompt-madmax.txt \
+  --image samples/char-madmax.jpg \
+  --duration 5 \
+  --resolution 720p \
+  --ar auto
+```
+
+Duration defaults to 5 seconds, resolution to `720p`, and aspect ratio to `16:9`. KIE fields and allowed reference counts are model-specific; use values supported by the selected model.
 
 ## Implementation mapping
 
@@ -54,5 +73,5 @@ Verified model examples:
 
 - The two pages are schema examples, not an allowlist. Any KIE model whose name contains a supported workflow token is validated generically; provider-specific fields remain in `kwargs`.
 - Models without a recognizable workflow token default to text-to-image when no media is supplied, image-to-image when an image is supplied, and video-to-video when a video is supplied.
-- Model family conventions are handled automatically (Seedream defaults `quality="basic"` and `aspect_ratio="1:1"`, Banana/z-image models use `image_input`, MiniMax models use `first_frame_url`, other image models use `image_urls`). Additional parameters are passed via `kwargs`.
+- Model family conventions are handled automatically (Seedream defaults `quality="basic"` and `aspect_ratio="1:1"`, Wan 3.0 uses `reference_image_urls`, Banana/z-image models use `image_input`, MiniMax models use `first_frame_url`, other image models use `image_urls`). Additional parameters are passed via `kwargs`.
 - Cancellation is not documented by KIE and raises `CapabilityError`.

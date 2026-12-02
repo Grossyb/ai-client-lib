@@ -37,7 +37,7 @@ with Client("vidlab") as client:
     response.images[0].save("fox.png")
 ```
 
-For image-to-image or image-to-video, pass a local file or public URL as `image`. Local files are uploaded to `POST /v1/uploads` and the returned URL is sent in the generation request. Public HTTPS URLs and base64 data URLs pass through unchanged.
+For image-to-image or image-to-video, pass a local file or public URL as `image`; `image` also accepts a list of references. Local files are uploaded to `POST /v1/uploads` and the returned URLs are sent in the generation request. Public HTTPS URLs and base64 data URLs pass through unchanged.
 
 ```python
 response = client.submit(

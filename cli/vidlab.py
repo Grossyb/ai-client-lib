@@ -45,7 +45,7 @@ class Vidlab(ProviderHttpClient):
         self,
         model: str,
         prompt: str | None = None,
-        image: str | os.PathLike[str] | None = None,
+        image: str | os.PathLike[str] | list[str | os.PathLike[str]] | None = None,
         video: str | os.PathLike[str] | None = None,
         workflow: str | None = None,
         *,
@@ -92,7 +92,7 @@ class Vidlab(ProviderHttpClient):
         model: str,
         webhook: str,
         prompt: str | None = None,
-        image: str | os.PathLike[str] | None = None,
+        image: str | os.PathLike[str] | list[str | os.PathLike[str]] | None = None,
         video: str | os.PathLike[str] | None = None,
         workflow: str | None = None,
         *,
@@ -235,19 +235,22 @@ class Vidlab(ProviderHttpClient):
         self,
         model: str,
         prompt: str | None,
-        image: str | os.PathLike[str] | None,
+        image: str | os.PathLike[str] | list[str | os.PathLike[str]] | None,
         video: str | os.PathLike[str] | None,
         workflow: str | None,
         kwargs: dict[str, Any],
         correlation_id: str,
         api_key: str,
     ) -> dict[str, Any]:
-        selected_workflow = validate_workflow_inputs(model, image, video, workflow)
+        references = image if isinstance(image, list) else [image] if image is not None else []
+        validation_image = references[0] if references else None
+        selected_workflow = validate_workflow_inputs(model, validation_image, video, workflow)
         if selected_workflow == "video-to-video":
             raise CapabilityError("VidLab video-to-video is not documented for these models")
         if not prompt:
             raise ValueError("prompt is required")
         input_data = dict(kwargs)
+        input_data.pop("images", None)
         if "max_cost_usd" in input_data:
             max_cost = input_data.pop("max_cost_usd")
         else:
@@ -256,11 +259,11 @@ class Vidlab(ProviderHttpClient):
             max_wait = input_data.pop("max_wait_s")
         else:
             max_wait = None
-        if "images" in input_data and image is not None:
-            raise ValueError("pass image or images, not both")
         input_data["prompt"] = prompt
-        if image is not None:
-            input_data["images"] = [self._prepare_image(image, correlation_id, api_key)]
+        if references:
+            input_data["images"] = [
+                self._prepare_image(reference, correlation_id, api_key) for reference in references
+            ]
         if video is not None:
             raise CapabilityError("VidLab video input is not documented for these models")
         body: dict[str, Any] = {"model": model, "input": input_data}
