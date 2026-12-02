@@ -14,3 +14,4 @@
 - [pixverse](pixverse.md)
 - [luma](luma.md)
 - [vidilab](vidilab.md)
+- [higgsfield](higgsfield.md)

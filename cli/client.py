@@ -7,6 +7,7 @@ from typing import Any, Self
 from .byteplus import BytePlus
 from .core import ClientConfig, ProviderPoolRegistry
 from .fal import Fal
+from .higgsfield import Higgsfield
 from .kie import Kie
 from .luma import Luma
 from .pixverse import Pixverse
@@ -14,6 +15,7 @@ from .vidilab import Vidilab
 
 PROVIDERS = {
     "fal": Fal,
+    "higgsfield": Higgsfield,
     "kie": Kie,
     "pixverse": Pixverse,
     "byteplus": BytePlus,

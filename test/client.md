@@ -1,6 +1,7 @@
 # Test Unified Client
 
 VidLab's documented model/workflow smoke tests and saved outputs are tracked in [vidilab.md](vidilab.md).
+Higgsfield's documented model/workflow smoke tests and saved outputs are tracked in [higgsfield.md](higgsfield.md).
 
 ## Luma smoke tests (credit-limited)
 
