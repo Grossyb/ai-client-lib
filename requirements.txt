@@ -3,12 +3,6 @@ fastapi
 requests
 uvicorn
 urllib3
+httpx2
 PySocks
 pillow
-
-# utils
-uv
-rich
-ruff
-pylint
-pytest

@@ -1,0 +1,170 @@
+[project]
+name = "echonos-universalclient"
+version = "0.0.1"
+description = "Echonos UniversalClient"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 250
+include = [
+    "srv/**/*.py",
+    "cli/**/*.py",
+    "test/**/*.py",
+]
+exclude = [
+    ".git/",
+    "venv/",
+    "**/__pycache__/",
+    ".ruff_cache/",
+]
+
+[tool.ruff.lint]
+select = [
+    "F",
+    "E",
+    "W",
+    "C",
+    "B",
+    "I",
+    "YTT",
+    "ASYNC",
+    "RUF",
+    "AIR",
+    "NPY",
+    "C4",
+    "T10",
+    "EXE",
+    "ISC",
+    "ICN",
+    "RSE",
+    "TC",
+    "TID",
+    "INT",
+    "PLE",
+]
+ignore = [
+    "B006",
+    "RUF012",
+    "ASYNC240",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 150
+
+[tool.pylint.main]
+py-version = "3.12"
+recursive = true
+ignore-paths = [
+    "^\\.git/",
+    "^venv/",
+    ".*/__pycache__/",
+    "^\\.ruff_cache/",
+]
+
+[tool.pylint."messages control"]
+disable = [
+    "C0114",
+    "C0115",
+    "C0116",
+    "C0206",
+    "C0301",
+    "C0411",
+    "C0413",
+    "C0415",
+    "R0801",
+    "R0902",
+    "R0903",
+    "R0911",
+    "R0912",
+    "R0913",
+    "R0914",
+    "R0915",
+    "R0917",
+    "W0102",
+    "W0718",
+    "W1203",
+]
+
+[tool.pylint.reports]
+score = false
+
+[tool.pyright]
+pythonVersion = "3.12"
+pythonPlatform = "All"
+typeCheckingMode = "off"
+venvPath = "./venv"
+include = [
+    "srv/**/*.py",
+    "cli/**/*.py",
+    "test/**/*.py",
+]
+exclude = [
+    ".git/",
+    "venv/",
+    "**/__pycache__/",
+    ".ruff_cache/",
+]
+
+[tool.ty.environment]
+python = "./venv/bin/python"
+python-platform = "all"
+python-version = "3.12"
+
+[tool.ty.src]
+include = [
+    "srv/**/*.py",
+    "cli/**/*.py",
+    "test/**/*.py",
+]
+exclude = [
+    ".git/",
+    "venv/",
+    "**/__pycache__/",
+    ".ruff_cache/",
+]
+
+[tool.ty.rules]
+abstract-class-instantiation = "ignore"
+not-callable = "ignore"
+call-to-function-with-unknown-signature = "ignore"
+deprecated = "ignore"
+import-not-found = "ignore"
+incompatible-method-override = "ignore"
+incompatible-mutable-override = "ignore"
+invalid-argument-type = "ignore"
+invalid-assignment = "ignore"
+invalid-attribute-access = "ignore"
+invalid-parameter-default = "ignore"
+lost-keyword-for-regular-parameter = "ignore"
+missing-argument = "ignore"
+missing-attribute = "ignore"
+missing-union-attribute = "ignore"
+no-matching-overload = "ignore"
+not-subscriptable = "ignore"
+possibly-missing-attribute = "ignore"
+possibly-missing-submodule = "ignore"
+unknown-argument = "ignore"
+unsupported-base = "ignore"
+unsupported-operator = "ignore"
+unused-ignore-comment = "ignore"
+unused-type-ignore-comment = "ignore"
+
+[tool.codespell]
+skip = "./venv, ./.git, __pycache__, ./.ruff_cache"
+
+[tool.pyrefly]
+project-includes = [
+    "srv/**/*.py",
+    "cli/**/*.py",
+    "test/**/*.py",
+]
+project-excludes = [
+    ".git/",
+    "venv/",
+    "**/__pycache__/",
+    ".ruff_cache/",
+]
+python-platform = "all"
+python-version = "3.12.0"
+infer-with-first-use = false

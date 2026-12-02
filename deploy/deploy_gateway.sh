@@ -64,7 +64,7 @@ OPTIONAL_POOL_SECRETS=(
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 IMAGE_TAG="$(git -C "$ROOT_DIR" rev-parse --short HEAD)"
-if [ -n "$(git -C "$ROOT_DIR" status --porcelain -- cli srv Dockerfile requirements-gateway.txt)" ]; then
+if [ -n "$(git -C "$ROOT_DIR" status --porcelain -- cli srv Dockerfile requirements.txt)" ]; then
     IMAGE_TAG="${IMAGE_TAG}-dirty"
 fi
 IMAGE_BASE="gcr.io/${PROJECT_ID}/${SERVICE_NAME}"

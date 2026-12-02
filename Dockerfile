@@ -7,8 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-COPY requirements-gateway.txt .
-RUN pip install --no-cache-dir -r requirements-gateway.txt
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
 COPY cli ./cli
 COPY srv ./srv

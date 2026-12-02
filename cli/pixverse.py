@@ -93,11 +93,11 @@ _BAD_INPUT_CODES = {
 
 
 _ERRCODE_HTTP_STATUS = {
-    **{code: 401 for code in _AUTH_CODES},
-    **{code: 402 for code in _BALANCE_CODES},
-    **{code: 404 for code in _NOT_FOUND_CODES},
-    **{code: 429 for code in _BUSY_CODES},
-    **{code: 422 for code in _BAD_INPUT_CODES},
+    **dict.fromkeys(_AUTH_CODES, 401),
+    **dict.fromkeys(_BALANCE_CODES, 402),
+    **dict.fromkeys(_NOT_FOUND_CODES, 404),
+    **dict.fromkeys(_BUSY_CODES, 429),
+    **dict.fromkeys(_BAD_INPUT_CODES, 422),
 }
 
 
