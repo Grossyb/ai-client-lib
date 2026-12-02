@@ -69,7 +69,7 @@ def _run(
 
 
 def _all_cases() -> list[tuple[str, str, str | None, dict[str, Any]]]:
-    cases = [
+    cases: list[tuple[str, str, str | None, dict[str, Any]]] = [
         (
             "higgsfield-ai/soul/v2/standard",
             "t2i",

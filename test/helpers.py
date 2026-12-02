@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from srv.logger import log
+
+if TYPE_CHECKING:
+    import os
 
 
 def parse_kwargs(raw: str | None) -> dict[str, Any]:

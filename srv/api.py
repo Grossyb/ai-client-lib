@@ -2,12 +2,12 @@ import json
 import os
 from datetime import UTC, datetime
 from threading import Lock
+from typing import Protocol
 
 import urllib3
 from fastapi import FastAPI, Header, Request, status
 from fastapi.exceptions import HTTPException
 from fastapi.responses import FileResponse
-from uvicorn import Server
 
 from .logger import log
 
@@ -15,6 +15,10 @@ lock = Lock()
 WEBHOOK_EVENTS = "webhook_events"
 WEBHOOK_POOL = "webhook_pool"
 WEBHOOK_MEDIA_DIR = "webhook_media_dir"
+
+
+class HTTPServer(Protocol):
+    app: FastAPI
 
 
 def _media_urls(value):
@@ -31,7 +35,7 @@ def _media_urls(value):
             yield from _media_urls(child)
 
 
-def mount(server: Server, prefix: str = ''):
+def mount(server: HTTPServer, prefix: str = ''):
     app: FastAPI = server.app
     if not hasattr(app.state, WEBHOOK_EVENTS):
         setattr(app.state, WEBHOOK_EVENTS, [])

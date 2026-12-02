@@ -32,14 +32,14 @@ run_test "install:uv" python -m pip install --upgrade uv
 run_test "install:tools" python -m uv pip install --upgrade rich ruff pylint codespell ty pyright pyrefly pytest
 
 echo "# Echonos Python checks"
-run_test "lint:ruff" ruff check srv cli test
-run_test "lint:pylint" pylint srv cli test
-run_test "lint:codespell" codespell srv cli test
-run_test "lint:ty" ty check
-run_test "lint:pyright" pyright --project pyproject.toml
-run_test "lint:pyrefly" pyrefly check
-run_test "test:pytest" pytest -q test
 run_test "test:compileall" python -m compileall -q cli srv test
+run_test "lint:ruff" ruff check srv cli test
+run_test "lint:ty" ty check
+run_test "lint:pyrefly" pyrefly check
+run_test "lint:pylint" pylint srv cli test
+run_test "lint:pyright" pyright
+run_test "test:pytest" pytest -q test
+run_test "lint:codespell" codespell srv cli test docs
 
 if (( failures > 0 )); then
   echo "# Failed: ${failures} check(s)"

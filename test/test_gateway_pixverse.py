@@ -3,6 +3,8 @@
 Run: pytest test/test_gateway_pixverse.py
 """
 
+# pylint: disable=redefined-outer-name
+
 from __future__ import annotations
 
 import pytest
@@ -66,7 +68,7 @@ def test_named_pool_needs_its_own_webhook_id(client, monkeypatch):
     response = _submit(client, key_pool="free_video")
     assert response.status_code == 503
     assert "PIXVERSE_WEBHOOK_ID_FREE_VIDEO" in response.json()["error"]
-    assert FakePixverse.calls == []
+    assert not FakePixverse.calls
 
     monkeypatch.setenv("PIXVERSE_WEBHOOK_ID_FREE_VIDEO", "wh-free")
     response = _submit(client, key_pool="free_video")

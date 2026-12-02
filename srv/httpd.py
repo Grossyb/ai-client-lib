@@ -4,6 +4,8 @@ import contextlib
 import logging
 import ssl
 import time
+from collections.abc import Buffer
+from os import PathLike
 from threading import Thread
 
 import uvicorn
@@ -13,9 +15,24 @@ from .api import mount
 from .logger import log
 
 
+def _create_unverified_https_context(
+    purpose: ssl.Purpose = ssl.Purpose.SERVER_AUTH,
+    *,
+    cafile: str | bytes | PathLike[str] | PathLike[bytes] | None = None,
+    capath: str | bytes | PathLike[str] | PathLike[bytes] | None = None,
+    cadata: str | Buffer | None = None,
+) -> ssl.SSLContext:
+    return ssl._create_unverified_context(  # pylint: disable=protected-access
+        purpose=purpose,
+        cafile=cafile,
+        capath=capath,
+        cadata=cadata,
+    )
+
+
 class HTTPD:
     uv: list[uvicorn.Server] = []
-    app: FastAPI = None
+    app: FastAPI
 
     def __init__(self, title: str = '', http: int = 8080, https: int = 0, monitor: int = 60, prefix: str = '/api'):
         self.http = http
@@ -99,7 +116,7 @@ class HTTPD:
 
     def setup_middleware(self):
         from fastapi.middleware.gzip import GZipMiddleware
-        ssl._create_default_https_context = ssl._create_unverified_context # pylint: disable=protected-access
+        ssl._create_default_https_context = _create_unverified_https_context  # pylint: disable=protected-access
         uvicorn_logger=logging.getLogger("uvicorn.error")
         uvicorn_logger.disabled = True
         self.app.add_middleware(GZipMiddleware, minimum_size=2048)
@@ -113,8 +130,11 @@ class HTTPD:
 
         @self.app.get(url, include_in_schema=False)
         async def docs():
+            openapi_url = self.app.openapi_url
+            if openapi_url is None:
+                raise RuntimeError("OpenAPI docs are disabled")
             return get_swagger_ui_html(
-                openapi_url=self.app.openapi_url,
+                openapi_url=openapi_url,
                 title=self.title,
                 # swagger_favicon_url="/assets/echonos.ico",
                 # swagger_css_url="/assets/swagger.css",

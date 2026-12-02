@@ -152,7 +152,7 @@ class Kie(ProviderHttpClient):
                 "GET",
                 f"/api/v1/jobs/recordInfo?{urlencode({'taskId': task_id})}",
                 correlation_id,
-                api_key,
+                api_key=api_key,
                 operation="status",
             )
             status = self._status(response)

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, NoReturn
 
 from .core import CapabilityError, ClientConfig, ProviderHttpClient, Response
 
@@ -15,7 +15,7 @@ class UnsupportedProvider(ProviderHttpClient):
     def __init__(self, api_key: str | list[str], config: ClientConfig | None = None):
         super().__init__(self.provider_label, api_key, config)
 
-    def _unsupported(self, operation: str) -> None:
+    def _unsupported(self, operation: str) -> NoReturn:
         raise CapabilityError(
             f"{self.provider_label} {operation} is unavailable until its endpoint contract is verified"
         )

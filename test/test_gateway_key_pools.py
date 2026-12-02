@@ -3,6 +3,8 @@
 Run: pytest test/test_gateway_key_pools.py
 """
 
+# pylint: disable=redefined-outer-name
+
 from __future__ import annotations
 
 import pytest
@@ -19,6 +21,7 @@ class FakeAdapter:
     locked_keys: set[str] = set()
 
     def __init__(self, api_key: str, config=None):
+        del config
         self.api_key = api_key
         self.api_keys = [api_key]
 
@@ -37,10 +40,12 @@ class FakeAdapter:
         FakeAdapter.calls.append((op, self.api_key))
 
     def submit_async(self, model, webhook, **_):
+        del model, webhook
         self._record("submit_async")
         return self._response()
 
     def submit(self, model, **_):
+        del model
         self._record("submit")
         return self._response("completed")
 
@@ -53,6 +58,7 @@ class FakeAdapter:
         return self._response("cancelled")
 
     def upload(self, data, content_type, file_name, headers=None):
+        del data, content_type, file_name, headers
         self._record("upload")
         return f"https://cdn.example/{self.api_key}"
 
@@ -97,21 +103,21 @@ def test_unconfigured_named_pool_is_503_not_fallback(client):
     response = _submit_async(client, key_pool="empty")
     assert response.status_code == 503
     assert "fal:empty" in response.json()["error"]
-    assert FakeAdapter.calls == []
+    assert not FakeAdapter.calls
 
 
 def test_dead_named_key_does_not_fail_over_to_shared(client):
     FakeAdapter.locked_keys = {"paradise-1"}
     response = _submit_async(client, key_pool="paradise")
     assert response.status_code == 503
-    assert FakeAdapter.calls == []
+    assert not FakeAdapter.calls
 
 
 @pytest.mark.parametrize("bad", ["Paradise", "../x", "a-b", "", "x" * 33])
 def test_invalid_pool_name_rejected(client, bad):
     response = _submit_async(client, key_pool=bad)
     assert response.status_code == 400
-    assert FakeAdapter.calls == []
+    assert not FakeAdapter.calls
 
 
 def test_follow_ups_and_blocking_submit_use_named_pool(client):

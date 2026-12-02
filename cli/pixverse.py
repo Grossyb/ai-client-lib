@@ -489,7 +489,8 @@ class Pixverse(ProviderHttpClient):
         error = None
         if status == "failed":
             code = resp.get("status") if isinstance(resp, dict) else None
-            error = STATUS_ERRORS.get(code) or "PixVerse generation failed"
+            error = STATUS_ERRORS.get(code) if isinstance(code, int) else None
+            error = error or "PixVerse generation failed"
         result = resp if status == "completed" else None
         media_url = cls._extract_media_url(result, response) if status == "completed" else None
         return Response(

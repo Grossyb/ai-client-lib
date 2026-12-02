@@ -16,13 +16,16 @@ import threading
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
-from typing import Any, Self
+from typing import TYPE_CHECKING, Any, Self
 from uuid import uuid4
 
 import urllib3
 from PIL import Image
 
 from srv.logger import log
+
+if TYPE_CHECKING:
+    from urllib3.response import BaseHTTPResponse
 
 TERMINAL_STATUSES = {"completed", "failed", "cancelled"}
 RETRYABLE_STATUS_CODES = {408, 429}
@@ -142,7 +145,14 @@ class ClientConfig:
     data_uri_max_bytes: int = 10 * 1024 * 1024
 
     def __str__(self) -> str:
-        return f'ClientConfig(poll_timeout={self.poll_timeout} poll_interval={self.poll_interval} max_attempts={self.max_attempts} retry_initial_delay={self.retry_initial_delay} retry_max_delay={self.retry_max_delay} retry_jitter={self.retry_jitter} cleanup_uploaded_media={self.cleanup_uploaded_media} concurrency_limit={self.concurrency_limit} requests_per_second={self.requests_per_second} media_strategy="{self.media_strategy}" data_uri_max_bytes={self.data_uri_max_bytes})'
+        return (
+            f"ClientConfig(poll_timeout={self.poll_timeout} poll_interval={self.poll_interval} "
+            f"max_attempts={self.max_attempts} retry_initial_delay={self.retry_initial_delay} "
+            f"retry_max_delay={self.retry_max_delay} retry_jitter={self.retry_jitter} "
+            f"cleanup_uploaded_media={self.cleanup_uploaded_media} concurrency_limit={self.concurrency_limit} "
+            f'requests_per_second={self.requests_per_second} media_strategy="{self.media_strategy}" '
+            f"data_uri_max_bytes={self.data_uri_max_bytes})"
+        )
 
 
 class BytesList(list[bytes]):
@@ -598,7 +608,7 @@ class ProviderHttpClient:
             self.resources.release()
 
     @staticmethod
-    def _decode(response: urllib3.HTTPResponse) -> Any:
+    def _decode(response: BaseHTTPResponse) -> Any:
         if not response.data:
             return None
         try:
@@ -661,7 +671,7 @@ class ProviderHttpClient:
             return "busy" in text or "temporarily unavailable" in text
         return False
 
-    def _sleep_before_retry(self, response: urllib3.HTTPResponse | None, attempt: int) -> None:
+    def _sleep_before_retry(self, response: BaseHTTPResponse | None, attempt: int) -> None:
         retry_after = None if response is None else response.headers.get("Retry-After")
         if retry_after is not None:
             try:

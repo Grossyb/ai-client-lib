@@ -3,6 +3,8 @@
 Run: pytest test/test_pixverse_adapter.py
 """
 
+# pylint: disable=redefined-outer-name
+
 from __future__ import annotations
 
 import base64
