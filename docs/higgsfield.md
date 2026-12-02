@@ -44,7 +44,7 @@ response = client.submit(
     model="alibaba/wan-3.0/reference-to-video",
     workflow="r2v",
     prompt="A slow cinematic push toward the distant coastline",
-    image="samples/natgeo.jpg",
+    image="samples/char-natgeo.jpg",
     duration=5,
     resolution="720p",
 )

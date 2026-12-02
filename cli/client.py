@@ -11,6 +11,7 @@ from .higgsfield import Higgsfield
 from .kie import Kie
 from .luma import Luma
 from .pixverse import Pixverse
+from .runware import Runware
 from .vidilab import Vidilab
 
 PROVIDERS = {
@@ -21,6 +22,7 @@ PROVIDERS = {
     "byteplus": BytePlus,
     "luma": Luma,
     "vidilab": Vidilab,
+    "runware": Runware,
 }
 
 

@@ -569,7 +569,7 @@ class ProviderHttpClient:
         method: str,
         url: str,
         *,
-        body: dict[str, Any] | None,
+        body: Any,
         headers: dict[str, str],
         correlation_id: str,
         operation: str,

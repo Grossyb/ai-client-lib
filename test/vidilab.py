@@ -74,14 +74,14 @@ def _all_cases() -> list[tuple[str, str, str | None, dict[str, Any]]]:
     cases: list[tuple[str, str, str | None, dict[str, Any]]] = []
     for model, options in IMAGE_MODELS.items():
         cases.append((model, "t2i", None, {**options, "aspect_ratio": "1:1"}))
-        cases.append((model, "i2i", "samples/natgeo.jpg", {**options, "aspect_ratio": "1:1"}))
+        cases.append((model, "i2i", "samples/char-natgeo.jpg", {**options, "aspect_ratio": "1:1"}))
     for model, options in VIDEO_MODELS.items():
         video_options = {**options, "duration": 5, "aspect_ratio": "16:9"}
         cases.append((model, "t2v", None, video_options))
         image_options = dict(video_options)
         if model == "seedance-2.5-flash":
             image_options["image_mode"] = "first_frame"
-        cases.append((model, "i2v", "samples/natgeo.jpg", image_options))
+        cases.append((model, "i2v", "samples/char-natgeo.jpg", image_options))
     return cases
 
 

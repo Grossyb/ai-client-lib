@@ -1,6 +1,6 @@
 # VidLab Smoke Tests
 
-The standalone runner supports individual calls or the full documented model/workflow matrix. The full run sends ten generations (two image models with `t2i` and `i2i`, and three video models with `t2v` and `i2v`), uses `samples/natgeo.jpg` for image input, caps each request with `max_cost_usd`, and saves generated files under `tmp/`.
+The standalone runner supports individual calls or the full documented model/workflow matrix. The full run sends ten generations (two image models with `t2i` and `i2i`, and three video models with `t2v` and `i2v`), uses `samples/char-natgeo.jpg` for image input, caps each request with `max_cost_usd`, and saves generated files under `tmp/`.
 
 ```bash
 source venv/bin/activate

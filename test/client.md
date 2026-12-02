@@ -2,6 +2,19 @@
 
 VidLab's documented model/workflow smoke tests and saved outputs are tracked in [vidilab.md](vidilab.md).
 Higgsfield's documented model/workflow smoke tests and saved outputs are tracked in [higgsfield.md](higgsfield.md).
+Runware's documented model/workflow smoke tests are tracked in [runware.md](runware.md).
+
+## Runware MAGI-2 reference-to-video
+
+Live test attempt: 2026-12-02, model `sandai:magi@2`, randomly selected character reference `samples/char-cartoon.jpg` and background reference `samples/bg-autumn.jpg`, duration five seconds. Requested 1080p (1920 × 1080), the resolution documented for MAGI-2. Runware rejected the task with HTTP 400 `videoInferenceInsufficientCredits`, requiring a paid invoice or at least $5 credit. No video was generated or saved.
+
+## Runware Krea 2 Turbo image-to-image
+
+Live test: 2026-12-02, model `krea:krea@2-turbo`, input `samples/char-natgeo.jpg`, output size 720 × 1280. The first request used `inputs.seedImage` and was rejected as unsupported; the adapter was updated to use the model's documented `inputs.referenceImages` field. The retry completed successfully and saved [the generated image](../tmp/runware-krea-2-turbo-i2i-720x1280.png).
+
+## Runware Z-Image-Turbo image-to-image
+
+Live test attempts: 2026-12-02, model `runware:z-image@turbo`, input `samples/char-natgeo.jpg`, requested output size 720 × 1280. Both attempts were rejected with HTTP 400 `thirdPartyInsufficientCredits` before generation, stating that external inference requires a paid invoice or at least $5 credit. No image was generated or saved.
 
 ## Luma smoke tests (credit-limited)
 
@@ -9,9 +22,9 @@ Text-to-image:
 
 > `python -m test.client --provider luma --model uni-1 --workflow t2i --prompt "A small red fox resting beside a clear alpine stream in early morning light, natural wildlife photography" --output tmp/luma-t2i.png --kwargs '{"aspect_ratio":"1:1","output_format":"png"}'`
 
-Image-to-image using `samples/natgeo.jpg`:
+Image-to-image using `samples/char-natgeo.jpg`:
 
-> `python -m test.client --provider luma --model uni-1 --workflow i2i --image samples/natgeo.jpg --prompt "Add soft golden-hour sunlight and a subtle warm haze while preserving the wildlife and natural setting" --output tmp/luma-i2i.png --kwargs '{"output_format":"jpeg"}'`
+> `python -m test.client --provider luma --model uni-1 --workflow i2i --image samples/char-natgeo.jpg --prompt "Add soft golden-hour sunlight and a subtle warm haze while preserving the wildlife and natural setting" --output tmp/luma-i2i.png --kwargs '{"output_format":"jpeg"}'`
 
 Both requests reached the Luma API and returned `402: Not enough credits to continue.` No generated media was returned, so neither requested output file could be saved to `tmp/`.
 

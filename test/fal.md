@@ -84,10 +84,10 @@
 
 ## i2i submit synchronous
 
-> python -m test.fal --model google/nano-banana-lite/edit --image samples/natgeo.jpg --output samples/output-fal-i2i.png --prompt "remove the text in top-left and brighten her skin-tone" --kwargs '{ "safety_tolerance ": 6 }'
+> python -m test.fal --model google/nano-banana-lite/edit --image samples/char-natgeo.jpg --output samples/output-fal-i2i.png --prompt "remove the text in top-left and brighten her skin-tone" --kwargs '{ "safety_tolerance ": 6 }'
 
 ```log
-11:26:07-994192 INFO     Submit: model="google/nano-banana-lite/edit" prompt="remove the text in top-left and brighten her skin-tone" image="samples/natgeo.jpg" video="None" workflow="None" kwargs="{'safety_tolerance ': 6}"
+11:26:07-994192 INFO     Submit: model="google/nano-banana-lite/edit" prompt="remove the text in top-left and brighten her skin-tone" image="samples/char-natgeo.jpg" video="None" workflow="None" kwargs="{'safety_tolerance ': 6}"
 11:26:07-995987 INFO     Client: Client(provider=fal config=ClientConfig(poll_timeout=600.0 poll_interval=2.0 max_attempts=3 retry_initial_delay=1.0 retry_max_delay=30.0 retry_jitter=1.0 cleanup_uploaded_media=False concurrency_limit=None requests_per_second=None media_strategy="auto" data_uri_max_bytes=10485760))
 11:26:26-372505 INFO     Response: Response(id="01a0c86f-dae3-7e93-bed5-68dfdeed742a" status="completed" error="None" media="https://v3b.fal.media/files/b/0aab6dc6/J9xi5Y5x3fvOqcdmsHU46_ZdRNeACx.png" result="{'images': [{'url': 'https://v3b.fal.media/files/b/0aab6dc6/J9xi5Y5x3fvOqcdmsHU46_ZdRNeACx.png', 'content_type': 'image/png', 'file_name': 'J9xi5Y5x3fvOqcdmsHU46_ZdRNeACx.png', 'file_size': None, 'width': 1024, 'height': 1024}], 'description': ''}")
 11:26:26-373380 INFO     Media URL: https://v3b.fal.media/files/b/0aab6dc6/J9xi5Y5x3fvOqcdmsHU46_ZdRNeACx.png

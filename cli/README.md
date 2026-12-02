@@ -15,6 +15,7 @@ Capabilities are inferred from workflow tokens in the model name or specified vi
 | BytePlus | Image workflows (`text-to-image`, `image-to-image`, `edit`) via synchronous `submit`; Seedance video workflows (`text-to-video`, `image-to-video`, `video-to-video`) via `submit` (with polling), async `submit_async` (`callback_url`), `status`, `cancel`; ModelArk Files API (`upload_file`, `upload_url`, `get_file`, `delete_file`) | Image `submit_async` webhooks (image generation is synchronous); local video files (video inputs require public URLs) | Uses ModelArk `POST /images/generations` for image workflows and `POST /contents/generations/tasks` for Seedance video tasks. Files API methods available on `BytePlus` adapter. Configurable `base_url`. |
 | VidLab | `text-to-image`, `image-to-image`, `text-to-video`, `image-to-video`; synchronous `submit` (with long polling), async `submit_async` (`webhook_url`), `status` | `cancel`, `video-to-video` | Uses `POST /v1/generations`, `GET /v1/generations/{id}?wait=...`, and `POST /v1/uploads` for local media. Supports `nano-banana-2`, `gpt-image-2`, `seedance-2.5-flash`, `wan-3.0`, and `kling-4.0`. |
 | Higgsfield | `text-to-image`, `image-to-image`, `text-to-video`, reference-to-video (`r2v`); synchronous `submit` (with polling), async `submit_async` (`hf_webhook`), `status`, `cancel` | `image-to-video` first-frame, `video-to-video` | Uses model-specific endpoints, `GET /requests/{id}/status`, and presigned uploads for local images. Supports Soul-v2, Qwen Image 3, Wan 3.0, and Magi-2. |
+| Runware | `text-to-image`, `image-to-image`, `text-to-video`, `image-to-video`, reference-to-video (`r2v`), `video-to-video`; synchronous `submit` (with polling), async `submit_async` (`webhookURL`), `status` | `cancel` | Uses `POST /v1` with Runware task arrays and `getResponse` polling. Local media is sent as data URIs. Example models: Z-Image and MAGI-2. |
 
 ## Public API
 
@@ -189,6 +190,7 @@ When a list is provided, a random key is chosen for each logical request and reu
 - `LUMA_API_KEY`
 - `VIDILAB_API_KEY`
 - `HIGGSFIELD_API_KEY` (Higgsfield `KEY_ID:KEY_SECRET`)
+- `RUNWARE_API_KEY`
 
 Keys are redacted and never appear in logs, exception messages, normalized responses, or statistics records.
 
@@ -232,6 +234,7 @@ except ProviderError as err:
 - [`docs/byteplus.md`](../docs/byteplus.md): BytePlus ModelArk image/video generation and Files API.
 - [`docs/vidilab.md`](../docs/vidilab.md): VidLab image/video generation and webhook API.
 - [`docs/higgsfield.md`](../docs/higgsfield.md): Higgsfield models, uploads, polling, and webhooks.
+- [`docs/runware.md`](../docs/runware.md): Runware image/video models, task polling, and webhooks.
 
 ## Install
 

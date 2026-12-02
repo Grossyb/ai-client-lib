@@ -33,11 +33,15 @@ Each folder has its own `README.md`; read the relevant folder's README before ma
 
 Do not run live provider tests without explicit user approval. Before running approved tests, ask which items from this matrix to run, and run only the selected items:
 - Text-to-image: 1280 × 720 pixels.
-- Image-to-image: 720 × 180 pixels.
+- Image-to-image: 720 × 1280 pixels.
 - Text-to-video: 5 seconds at 720p.
 - Reference-to-video: 5 seconds at 720p.
 - Reference character image: randomly select a file matching `samples/char-*.jpg`.
 - Reference background image: randomly select a file matching `samples/bg-*.jpg`.
+- All test media files should be placed in `/tmp/<provider>-<model>-<test_case>.<extension>`  
+  where `<extension>` corresponds to the media file type (e.g., `.jpg`, `.png`, `.mp4`).  
+  where `<test_case>` corresponds to the specific test scenario being executed (e.g. `t2i`, `i2i`, `t2v`, `r2v`).  
+  where `<model>` corresponds to short model identifier used in the test file name (without the vendor prefix or version suffix).  
 
 ## Integration
 

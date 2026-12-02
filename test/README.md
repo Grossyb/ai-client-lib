@@ -12,10 +12,11 @@ This directory contains standalone smoke test scripts and session logs for each 
 - `test.luma`: Direct `Luma` provider CLI test runner
 - `test.vidilab`: VidLab unified client smoke-test runner
 - `test.higgsfield`: Higgsfield unified client smoke-test runner
+- `test.runware`: Runware unified client smoke-test runner
 
 ## Running Tests
 
-Ensure your virtual environment is activated and the corresponding provider API key is set in your environment (e.g. `FAL_API_KEY`, `KIE_API_KEY`, `BYTEPLUS_API_KEY`, `PIXVERSE_API_KEY`, `LUMA_API_KEY`).
+Ensure your virtual environment is activated and the corresponding provider API key is set in your environment (e.g. `FAL_API_KEY`, `KIE_API_KEY`, `BYTEPLUS_API_KEY`, `PIXVERSE_API_KEY`, `LUMA_API_KEY`, `RUNWARE_API_KEY`).
 
 Higgsfield uses `HIGGSFIELD_API_KEY` containing `KEY_ID:KEY_SECRET`. Run its full model/workflow matrix with `python -m test.higgsfield --all`.
 
@@ -37,3 +38,4 @@ Per-provider session logs and example outputs are recorded in:
 - [luma.md](luma.md)
 - [vidilab.md](vidilab.md)
 - [higgsfield.md](higgsfield.md)
+- [runware.md](runware.md)

@@ -8,7 +8,7 @@ export HIGGSFIELD_API_KEY=...
 python -m test.higgsfield --all
 ```
 
-The runner varies each prompt, uses `samples/natgeo.jpg` for Qwen image editing and reference-to-video, and saves completed outputs under `tmp/`. It tests Soul-v2 `t2i`, Qwen Image 3 `i2i`, and Wan 3.0 and Magi-2 `t2v`/`r2v`. Wan requests use five seconds at 720p. Magi-2 only accepts 1080p and a minimum duration of four seconds, so its five-second cases use 1080p.
+The runner varies each prompt, uses `samples/char-natgeo.jpg` for Qwen image editing and reference-to-video, and saves completed outputs under `tmp/`. It tests Soul-v2 `t2i`, Qwen Image 3 `i2i`, and Wan 3.0 and Magi-2 `t2v`/`r2v`. Wan requests use five seconds at 720p. Magi-2 only accepts 1080p and a minimum duration of four seconds, so its five-second cases use 1080p.
 
 `--webhook URL` can be used for a single asynchronous submission. The callback must be publicly reachable over HTTPS. Async submission and webhook argument handling are covered by offline adapter tests; no live callback was used in this run.
 

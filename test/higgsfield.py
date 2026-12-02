@@ -79,13 +79,13 @@ def _all_cases() -> list[tuple[str, str, str | None, dict[str, Any]]]:
         (
             "alibaba/qwen-image-3/edit",
             "i2i",
-            "samples/natgeo.jpg",
+            "samples/char-natgeo.jpg",
             dict(IMAGE_MODELS["alibaba/qwen-image-3/edit"]),
         ),
     ]
     for model, options in VIDEO_MODELS.items():
         cases.append((f"{model}/text-to-video", "t2v", None, dict(options)))
-        cases.append((f"{model}/reference-to-video", "r2v", "samples/natgeo.jpg", dict(options)))
+        cases.append((f"{model}/reference-to-video", "r2v", "samples/char-natgeo.jpg", dict(options)))
     return cases
 
 

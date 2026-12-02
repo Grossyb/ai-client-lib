@@ -8,6 +8,7 @@ from .higgsfield import Higgsfield
 from .kie import Kie
 from .luma import Luma
 from .pixverse import Pixverse
+from .runware import Runware
 from .vidilab import Vidilab
 
 __all__ = [
@@ -22,5 +23,6 @@ __all__ = [
     "Pixverse",
     "ProviderError",
     "Response",
+    "Runware",
     "Vidilab",
 ]

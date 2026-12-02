@@ -44,7 +44,7 @@ response = client.submit(
     model="wan-3.0",
     workflow="i2v",
     prompt="Animate the scene with a slow camera push toward the horizon",
-    image="samples/natgeo.jpg",
+    image="samples/char-natgeo.jpg",
     duration=5,
     resolution="480p",
 )
