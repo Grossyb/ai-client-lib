@@ -53,8 +53,8 @@ class Kie(ProviderHttpClient):
     ) -> Response:
         record = self.resources.stats.start("submit")
         api_key = self._key_for_request()
-        image, video = self._prepare_media(image, video, record.correlation_id, api_key)
-        body = self._body(model, prompt, image, video, workflow, kwargs)
+        prepared_image, prepared_video = self._prepare_media(image, video, record.correlation_id, api_key)
+        body = self._body(model, prompt, prepared_image, prepared_video, workflow, kwargs)
         response = self._request("POST", "/api/v1/jobs/createTask", record.correlation_id, body, api_key, operation="submit")
         task_id = self._task_id(response)
         if task_id is None:
@@ -87,8 +87,8 @@ class Kie(ProviderHttpClient):
     ) -> Response:
         record = self.resources.stats.start("submit_async")
         api_key = self._key_for_request()
-        image, video = self._prepare_media(image, video, record.correlation_id, api_key)
-        body = self._body(model, prompt, image, video, workflow, kwargs)
+        prepared_image, prepared_video = self._prepare_media(image, video, record.correlation_id, api_key)
+        body = self._body(model, prompt, prepared_image, prepared_video, workflow, kwargs)
         body["callBackUrl"] = webhook
         response = self._request("POST", "/api/v1/jobs/createTask", record.correlation_id, body, api_key, operation="submit_async")
         task_id = self._task_id(response)
@@ -202,10 +202,15 @@ class Kie(ProviderHttpClient):
         correlation_id: str,
         api_key: str,
     ) -> tuple[str | list[str] | None, str | None]:
+        prepared_image: str | list[str] | None
         if isinstance(image, list):
-            prepared_image: str | list[str] | None = [
-                self._prepare_one_media(reference, correlation_id, api_key) for reference in image
-            ]
+            prepared_images: list[str] = []
+            for reference in image:
+                prepared = self._prepare_one_media(reference, correlation_id, api_key)
+                if prepared is None:
+                    raise ValueError("KIE image references cannot be None")
+                prepared_images.append(prepared)
+            prepared_image = prepared_images
         else:
             prepared_image = self._prepare_one_media(image, correlation_id, api_key)
         return (
@@ -272,8 +277,8 @@ class Kie(ProviderHttpClient):
         cls,
         model: str,
         prompt: str,
-        image: str | os.PathLike[str] | list[str | os.PathLike[str]] | None,
-        video: str | os.PathLike[str] | None,
+        image: str | list[str] | None,
+        video: str | None,
         workflow: str | None,
         kwargs: dict[str, Any],
     ) -> dict[str, Any]:
@@ -285,7 +290,7 @@ class Kie(ProviderHttpClient):
             input_data.setdefault("quality", "basic")
             input_data.setdefault("aspect_ratio", "1:1")
         if workflow in {"image-to-image", "image-to-video", "edit"}:
-            image_urls = [str(reference) for reference in references]
+            image_urls = list(references)
             if any(not url.startswith(("http://", "https://", "oss://")) for url in image_urls):
                 raise CapabilityError("KIE image workflows require a public image URL")
             normalized_model = re.sub(r"[^a-z0-9]+", "", model.lower())

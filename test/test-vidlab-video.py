@@ -6,7 +6,6 @@ from __future__ import annotations
 
 import argparse
 import os
-import re
 import sys
 from pathlib import Path
 
@@ -14,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from cli.client import Client
 from srv.logger import init, log
-from test.helpers import process_response
+from test.helpers import process_response, reserve_video_output_path, video_prompt_name
 
 REPOSITORY_ROOT = Path(__file__).resolve().parent.parent
 
@@ -27,21 +26,6 @@ def _positive_int(value: str) -> int:
     if number <= 0:
         raise argparse.ArgumentTypeError("must be a positive integer")
     return number
-
-
-def _reserve_output_path(output_dir: Path, model: str) -> Path:
-    output_dir.mkdir(parents=True, exist_ok=True)
-    model_name = re.sub(r"[^A-Za-z0-9._-]+", "-", model).strip("-")
-    if not model_name:
-        raise ValueError("model identifier must include a filename-safe character")
-    index = 1
-    while True:
-        output = output_dir / f"vidlab-{model_name}-{index}.mp4"
-        try:
-            with output.open("xb"):
-                return output
-        except FileExistsError:
-            index += 1
 
 
 def _read_prompt(value: str) -> str:
@@ -75,14 +59,21 @@ def main() -> None:
     if not os.environ.get("VIDLAB_API_KEY"):
         parser.error("VIDLAB_API_KEY environment variable not set")
 
-    output = _reserve_output_path(REPOSITORY_ROOT / "tmp", args.model)
+    workflow = "i2v" if args.images else "t2v"
+    output = reserve_video_output_path(
+        REPOSITORY_ROOT / "tmp",
+        args.model,
+        video_prompt_name(args.prompt),
+        workflow,
+        "vidlab",
+    )
     client = Client(provider="vidlab")
     log.info('VidLab request: model="%s" images=%d output="%s"', args.model, len(args.images), output)
     try:
         request = {
             "model": args.model,
             "prompt": _read_prompt(args.prompt),
-            "workflow": "i2v" if args.images else "t2v",
+            "workflow": workflow,
             "duration": args.duration,
             "resolution": args.resolution,
             "aspect_ratio": args.ar,

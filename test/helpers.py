@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
@@ -24,6 +25,53 @@ def parse_kwargs(raw: str | None) -> dict[str, Any]:
     if not isinstance(parsed, dict):
         raise argparse.ArgumentTypeError(f"--kwargs must be a JSON object (dict), got {type(parsed).__name__}")
     return parsed
+
+
+def video_prompt_name(value: str) -> str:
+    """Derive a single filename component from a prompt file or inline prompt."""
+    prompt_file = Path(value)
+    if prompt_file.is_file():
+        name = prompt_file.stem
+        if name.startswith("prompt-"):
+            name = name.removeprefix("prompt-")
+    else:
+        words = value.strip().split(maxsplit=1)
+        if not words:
+            raise ValueError("prompt must include a filename-safe word")
+        name = words[0]
+
+    name = re.sub(r"[^A-Za-z0-9._-]+", "-", name).strip("-._")
+    if not name:
+        raise ValueError("prompt must include a filename-safe word")
+    return name
+
+
+def reserve_video_output_path(
+    output_dir: Path,
+    model: str,
+    prompt_name: str,
+    workflow: str,
+    provider: str,
+) -> Path:
+    """Reserve a numbered MP4 path using prompt-model-workflow-provider order."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    components = []
+    for value in (prompt_name, model, workflow, provider):
+        component = re.sub(r"[^A-Za-z0-9._-]+", "-", value).strip("-._")
+        if not component:
+            raise ValueError("output path components must include filename-safe characters")
+        components.append(component)
+
+    stem = "-".join(components)
+    index = 1
+    while True:
+        suffix = "" if index == 1 else f"-{index}"
+        output = output_dir / f"{stem}{suffix}.mp4"
+        try:
+            with output.open("xb"):
+                return output
+        except FileExistsError:
+            index += 1
 
 
 def save_images(images: list[Any], output_path: str | os.PathLike[str]) -> None:

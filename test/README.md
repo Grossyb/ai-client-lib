@@ -7,7 +7,10 @@ This directory contains standalone smoke test scripts and session logs for each 
 - `test.client`: Unified `Client` CLI test runner
 - `test.fal`: Direct `Fal` provider CLI test runner
 - `test.kie`: Direct `Kie` provider CLI test runner
+- `test/test-fal-video.py`: Manual Fal video-generation CLI
 - `test/test-kie-video.py`: Manual KIE video-generation CLI
+- `test/test-pixverse-video.py`: Manual PixVerse video-generation CLI (`--image` for I2V, repeat `--reference-image`/`--ref` for image-based R2V; prompt references are named `@reference1`, `@reference2`, ...)
+- `test/test-vidlab-video.py`: Manual VidLab video-generation CLI
 - `test.byteplus`: Direct `BytePlus` provider CLI test runner
 - `test.pixverse`: Direct `Pixverse` provider CLI test runner
 - `test.luma`: Direct `Luma` provider CLI test runner
@@ -15,6 +18,12 @@ This directory contains standalone smoke test scripts and session logs for each 
 - `test.higgsfield`: Higgsfield unified client smoke-test runner
 - `test.runware`: Runware unified client smoke-test runner
 - `test.seeapi`: SeeAPI unified client smoke-test runner
+
+Manual video outputs are saved under repository-root `tmp/` as
+`<prompt-name>-<model>-<workflow>-<provider>.mp4` (for example,
+`madmax-v7-r2v-pixverse.mp4`). Prompt filenames use the stem with a leading
+`prompt-` removed; inline prompts use their first word. A numeric suffix is
+added if the output already exists.
 
 ## Running Tests
 

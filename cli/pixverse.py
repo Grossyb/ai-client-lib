@@ -19,7 +19,7 @@ plus URL conveniences so callers never manage PixVerse image ids themselves:
     image-to-video      `image_url`                    -> `img_id`
     transition          `first_frame_url`/`last_frame_url` -> `first_frame_img`/`last_frame_img`
     reference-to-video  `image_references[].image_url` -> `image_references[].img_id`
-Each URL is uploaded with POST /image/upload (`image_url` field) on the same key
+Remote URLs and local files are registered with POST /image/upload on the same key
 that then submits, because PixVerse ids only work on the account that made them.
 
 Async: PixVerse calls back a webhook registered in its console
@@ -333,7 +333,7 @@ class Pixverse(ProviderHttpClient):
                 if "img_id" not in ref:
                     if url is None:
                         raise CapabilityError("each PixVerse image reference needs img_id or image_url")
-                    ref["img_id"] = img_id(url)
+                    ref["img_id"] = self._image_id(url, api_key, correlation_id)
                 resolved.append(ref)
             body["image_references"] = resolved
         return workflow, body

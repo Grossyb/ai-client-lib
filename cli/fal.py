@@ -303,6 +303,8 @@ class Fal(ProviderHttpClient):
             image_str = str(image)
             if "banana" in model.lower():
                 payload["image_urls"] = [image_str]
+            elif model.lower().rstrip("/").endswith("kling/v4.5-preview/image-to-video"):
+                payload["start_image_url"] = image_str
             else:
                 payload["image_url"] = image_str
         if video is not None:

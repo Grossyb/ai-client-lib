@@ -28,7 +28,7 @@ Source: https://fal.ai/docs/documentation/model-apis/overview
 - Inputs generally use model-specific fields and fal-hosted/public media URLs.
 - fal provides CDN/file upload facilities for using local files as model inputs. The exact upload endpoint and response shape should be confirmed for the selected implementation path.
 - The adapter converts local files to data URIs by default up to `data_uri_max_bytes` (10 MB default in `ClientConfig`). Existing HTTP/HTTPS URLs and data URIs pass through unchanged.
-- Banana model families (e.g. `google/nano-banana-lite/edit`) automatically format reference images in `image_urls` as a list, while other image models use `image_url`. Video inputs use `video_url`.
+- Banana model families (e.g. `google/nano-banana-lite/edit`) automatically format reference images in `image_urls` as a list; other image models use `image_url`, except Kling 4.5 Preview image-to-video, which uses `start_image_url`. Video inputs use `video_url`.
 
 ## Implementation mapping
 

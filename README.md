@@ -38,7 +38,8 @@ Do not run live provider tests without explicit user approval. Before running ap
 - Reference-to-video: 5 seconds at 720p.
 - Reference character image: randomly select a file matching `samples/char-*.jpg`.
 - Reference background image: randomly select a file matching `samples/bg-*.jpg`.
-- All test media files should be placed in `/tmp/<provider>-<model>-<test_case>.<extension>`  
+- Manual video test outputs should be placed in repository-root `tmp/<prompt-name>-<model>-<workflow>-<provider>.mp4`. For prompt files, use the filename stem with a leading `prompt-` removed (`samples/prompt-madmax.txt` becomes `madmax`); for inline prompts, use the first word. Append a numeric suffix if that output path already exists.
+- Other test media files should be placed in `/tmp/<provider>-<model>-<test_case>.<extension>`  
   where `<extension>` corresponds to the media file type (e.g., `.jpg`, `.png`, `.mp4`).  
   where `<test_case>` corresponds to the specific test scenario being executed (e.g. `t2i`, `i2i`, `t2v`, `r2v`).  
   where `<model>` corresponds to short model identifier used in the test file name (without the vendor prefix or version suffix).  
