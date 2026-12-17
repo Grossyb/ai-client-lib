@@ -48,7 +48,9 @@ INVOKERS=(
 REQUIRED_SECRETS=(FAL_KEYS)
 # PIXVERSE_WEBHOOK_ID: the webhook registered at platform.pixverse.ai/webhook for
 # the default PixVerse account (async submits send it; see srv/gateway.py).
-OPTIONAL_SECRETS=(KIE_KEYS PIXVERSE_KEYS PIXVERSE_WEBHOOK_ID VIDLAB_KEYS)
+# VIDLAB_KEYS=VIDILAB_KEYS: legacy secret name (pre-rename), kept so existing
+# deployments keep their VidLab keys; used only when VIDLAB_KEYS is absent.
+OPTIONAL_SECRETS=(KIE_KEYS PIXVERSE_KEYS PIXVERSE_WEBHOOK_ID VIDLAB_KEYS VIDLAB_KEYS=VIDILAB_KEYS)
 # Named key pools (`key_pool` in request bodies): ENV_VAR=SECRET_NAME, mounted
 # when the secret exists. The gateway reads pool "<name>" from
 # {PROVIDER}_KEYS_<NAME>. paradise = the dedicated fal account Max Seedance
@@ -79,6 +81,8 @@ done
 for mount in "${OPTIONAL_SECRETS[@]}" "${OPTIONAL_POOL_SECRETS[@]}"; do
     [[ "$mount" == *=* ]] || mount="${mount}=${mount}"
     secret="${mount#*=}"
+    # First existing secret wins for an env var.
+    [[ " ${SECRET_MOUNTS[*]} " == *" ${mount%%=*}="* ]] && continue
     if gcloud secrets describe "$secret" --project="$PROJECT_ID" >/dev/null 2>&1; then
         SECRET_MOUNTS+=("$mount")
     else
